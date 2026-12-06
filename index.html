@@ -271,11 +271,13 @@ textarea{min-height:120px;resize:vertical}
     </div>
     <form id="f" novalidate>
       <label for="nm">Your name<input id="nm" name="nm" autocomplete="name" required></label>
+      <label for="em">Work email<input id="em" name="em" type="email" autocomplete="email" required></label>
       <label for="org">Organisation<input id="org" name="org" autocomplete="organization"></label>
       <label for="int">Interested in<select id="int" name="int"><option>Independent platform review</option><option>Design authority</option><option>Faster delivery: prototype sprint</option><option>Lower-cost support</option><option>AI governance</option><option>Something else</option></select></label>
       <label for="msg">What are you trying to achieve?<textarea id="msg" name="msg"></textarea></label>
-      <button class="btn b1" type="submit">Open as an email</button>
-      <p class="note" id="fs">This opens your email app with your message ready to send to admin@antevia.com.au.</p>
+      <input type="checkbox" name="botcheck" id="bc" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button class="btn b1" type="submit" id="sb">Send message</button>
+      <p class="note" id="fs" role="status">Your message goes to admin@antevia.com.au through our form provider, Web3Forms. We only use your details to reply.</p>
     </form>
   </div>
 </section>
@@ -356,15 +358,30 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('admin@antevia.com.au');e.target.textContent='Copied'}catch(_){e.target.textContent='admin@antevia.com.au'}setTimeout(()=>{e.target.textContent='Copy address'},2200)});
-document.getElementById('f').addEventListener('submit',e=>{
+document.getElementById('f').addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const fs=document.getElementById('fs');
+ const fs=document.getElementById('fs'),sb=document.getElementById('sb');
  if(!v('nm')){fs.textContent='Please add your name.';document.getElementById('nm').focus();return}
- const sub='Enquiry: '+v('int')+(v('org')?' ('+v('org')+')':'');
- const body='Name: '+v('nm')+'\nOrganisation: '+v('org')+'\nInterested in: '+v('int')+'\n\n'+v('msg');
- location.href='mailto:admin@antevia.com.au?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
- fs.textContent='If your email app didn’t open, write to admin@antevia.com.au and we’ll reply within one business day.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){fs.textContent='Please add a valid email address so we can reply.';document.getElementById('em').focus();return}
+ if(document.getElementById('bc').checked)return;
+ sb.disabled=true;sb.textContent='Sending…';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+   access_key:'5b4ff122-65bd-4064-8b5c-a9ea94c7ed46',
+   subject:'Website enquiry: '+v('int')+(v('org')?' ('+v('org')+')':''),
+   from_name:'Antevia website',
+   name:v('nm'),email:v('em'),replyto:v('em'),organisation:v('org'),interested_in:v('int'),message:v('msg')
+  })});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw new Error(j.message||'failed');
+  e.target.reset();
+  fs.textContent='Thanks, your message has been sent. We’ll reply within one business day.';
+  sb.textContent='Sent';
+ }catch(_){
+  fs.textContent='Sorry, that didn’t send. Please email admin@antevia.com.au and we’ll reply within one business day.';
+  sb.disabled=false;sb.textContent='Send message';
+ }
 });
 }
 </script>
