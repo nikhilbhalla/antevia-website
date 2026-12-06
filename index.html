@@ -5,211 +5,306 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antevia | ServiceNow delivery and AI governance</title>
 <meta name="description" content="Antevia is a senior-led ServiceNow and AI governance consultancy for Australian organisations. Faster delivery, a lower cost to run, and AI you can explain to your board and regulator.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0F1A">
+<meta property="og:title" content="Antevia | ServiceNow delivery and AI governance">
+<meta property="og:description" content="Faster ServiceNow delivery. AI you can explain to your regulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: a confident, quiet consultancy site written first for CIOs and risk leaders, then platform owners
-   IDEA   an Admiralty navigation chart: the client's course plotted past hazards, waypoints named after the offers
-   PICTURE a printed chart with neat-line border, depth contours, soundings, compass rose, hazards and a dashed course through Bearing, Compass, Launch, Keel
-   COLOUR deep sea #0e3a4a fields, chart-white paper, shoal blue, buoy orange #f2662b as the one accent
-   TYPE   Libre Franklin 700/800 display + Source Sans 3 text, italic for chart lettering
-   LAYOUT title and calls to action across the top of a sea band, chart full width beneath; phone stacks title, chart, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07202a);--ink:light-dark(#0f1f26,#e6f0f3);--muted:light-dark(#4b5f68,#a2b7bf);--sea:#0e3a4a;--sea2:#0a2e3b;--paper:light-dark(#fbfdfe,#0f2f3c);--shoal:light-dark(#d4eaf4,#164558);--shoal2:light-dark(#e8f4fa,#123a4a);--land:light-dark(#f1e5c2,#3a3726);--rule:light-dark(#d5e2e8,#1d4656);--buoy:#f2662b;--panel:light-dark(#f3f8fa,#0c2a36)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Brand: ink #0B0F1A, lime #C6F432, paper #F2F1EC. Space Grotesk display, Inter text. Lime used as an accent only. */
+:root{--ink:#0B0F1A;--ink2:#121829;--ink3:#182036;--line:#232c42;--lime:#C6F432;--lime2:#b3df24;--paper:#F2F1EC;--txt:#E9EDF4;--mut:#9BA4B6;--mutl:#4B5263;--sea:#0F1526;--shoal:#141D31;--shoal2:#192439}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px)}
-h3{font-size:20px;line-height:1.2}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--txt);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(28px,3.1vw,38px)}
+h3{font-size:20px;line-height:1.2;font-weight:600}
 p{margin:0}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 17px "Source Sans 3",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:16px;display:block}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .eyebrow{color:#4f5d10}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.b1{background:var(--lime);color:var(--ink)}
+.b1:hover{background:var(--lime2)}
+.b2{border-color:#3a4560;color:#fff;background:transparent}
+.b2:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.chev{display:inline-block;width:18px;height:14px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+.top{position:sticky;top:0;z-index:10;background:rgba(11,15,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid #161d2e;padding-inline:max(5vw,18px)}
+.nav{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:14px}
+.nav .logo img{height:30px;width:auto;display:block}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:#d5dbe6;padding-block:8px}
+.links a:hover{color:#fff}
+.links .btn{min-height:40px;padding:0 16px;font-size:15px;color:var(--ink)}
+@media(max-width:900px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;padding:clamp(48px,6vw,88px) max(5vw,18px) clamp(40px,5vw,72px);overflow:hidden}
+.hero .wrap{position:relative}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.lead h1{font-size:clamp(36px,4.4vw,56px);line-height:1.08}
+.lead h1 em{font-style:normal;color:var(--lime)}
+.lead p.sub{font-size:18px;color:#c3cad8;max-width:54ch;margin-top:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.bigchev{position:absolute;right:-6%;top:-8%;width:min(46vw,560px);opacity:.09;pointer-events:none}
+.path{background:rgba(18,24,41,.86);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.path .eyebrow{color:var(--mut);font-size:11px}
+.path a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--ink);text-decoration:none;margin-top:10px}
+.path a:hover{border-color:#3a4560}
+.path b{font:600 16px "Space Grotesk",sans-serif;display:block;color:#fff}
+.path small{color:var(--mut);font-size:14px}
+.path code{font:600 11px Inter,sans-serif;letter-spacing:.12em;color:#a9b2c3}
+.chart{position:relative;height:clamp(280px,34vw,420px);border-radius:12px;background:var(--sea);margin-top:clamp(40px,5vw,64px);box-shadow:0 0 0 1px var(--line)}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.chart svg text{paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.cap{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:880px){.lead{grid-template-columns:minmax(0,1fr)}.bigchev{display:none}}
+
+/* proof strip */
+.strip{background:#0E1322;color:var(--txt);border-block:1px solid #1b2336;padding:clamp(34px,4vw,48px) max(5vw,18px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats div{border-left:2px solid var(--lime);padding-left:18px}.stats b{display:block;font:600 clamp(24px,2.4vw,30px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff}
+.stats span{font-size:15px;line-height:1.45;display:block;margin-top:6px;max-width:28ch;color:var(--mut)}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sound familiar */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.pains div{border-top:2px solid var(--ink);padding-top:16px}
+.pains h3{font-size:18px;margin-bottom:8px}
+.pains p{color:var(--mutl);font-size:16px}
+@media(max-width:980px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pains{grid-template-columns:minmax(0,1fr)}}
+
+/* roles */
+.head2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;margin-bottom:40px}
+.head2 p{color:var(--mut);max-width:48ch}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative;overflow:hidden}
+.role .who{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:14px}
+.role h3{font-size:22px;margin-bottom:12px}
+.role p{color:var(--mut)}
+@media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.svc .num{font:600 12px Inter,sans-serif;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.svc h3{font-size:24px;margin-top:12px}
+.svc code{font:600 11px Inter,sans-serif;letter-spacing:.14em;color:#a9b2c3;display:block;margin-top:8px}
+.svc p{color:var(--mut);margin-top:14px}
+.svc ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.svc li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:16px;color:#d5dbe6}
+.svc li::before{content:"";width:8px;height:8px;margin-top:9px;border-right:2px solid var(--lime);border-top:2px solid var(--lime);transform:rotate(45deg)}
+.svc .term{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:15px;position:relative;z-index:1}
+.svc .deco{display:none}
+.small{margin-top:22px;padding:20px 24px;border:1px dashed #3a4560;border-radius:12px;color:#c3cad8}
+.small b{color:#fff}
+@media(max-width:820px){.svcs{grid-template-columns:minmax(0,1fr)}}
+
+/* ai */
+.ai .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.ai .intro p{color:var(--mutl);margin-top:18px;max-width:56ch}
+.refs{margin-top:24px;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.refs li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px}
+.refs li::before{content:"";width:7px;height:7px;margin-top:9px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.note{font-size:14px;color:var(--mutl);margin-top:18px}
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;padding:22px 24px;border-radius:12px;background:#fff;border:1px solid #dedcd3}
+.layer b{font:600 26px "Space Grotesk",sans-serif;line-height:1;color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.layer h3{font-size:19px}
+.layer p{color:var(--mutl);margin-top:6px;font-size:16px}
+@media(max-width:880px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step b{font:600 15px Inter,sans-serif;letter-spacing:.1em;color:var(--lime);display:block;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:15px}
+.step.wide{grid-column:1/-1}
+.approach-sub{color:#c3cad8;max-width:60ch;margin-top:18px}
+.approach-sub strong{color:#fff}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* who */
+.who .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:start}
+.who .t{color:var(--mutl);margin-top:18px;max-width:54ch}
+.values{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.values li{padding:20px 22px;border-radius:12px;background:#fff;border:1px solid #dedcd3}
+.values b{display:block;font:600 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.values span{color:var(--mutl);font-size:15px}
+.where{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 72px;align-items:start}
+.where h3{font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}
+.sectors{list-style:none;margin:0;padding:0;border-top:1px solid #d6d4cb}
+.sectors li{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #d6d4cb;font:500 17px Inter,sans-serif}
+.sectors li svg{width:18px;height:14px;flex:none}
+@media(max-width:880px){.who .top2,.where{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.values{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.cbox{background:var(--ink2);color:var(--txt);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:14px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;position:relative;overflow:hidden}
+.cbox h2{font-size:clamp(28px,3.1vw,38px)}
+.cbox .intro p{margin-top:16px;max-width:44ch;color:#c3cad8}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px;font:700 20px "Space Grotesk",sans-serif;position:relative;z-index:1}
+.mail a{text-underline-offset:5px;color:#fff}
+.copy{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #3a4560;background:transparent;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer}
+.cbox .loc{font-size:14px;margin-top:12px;position:relative;z-index:1;color:var(--mut)}
+.cbox .deco{display:none}
+form{display:grid;gap:14px;position:relative;z-index:1}
+label{font-weight:500;font-size:14px;display:grid;gap:6px;color:#c3cad8}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:6px;border:1px solid #2c3650;background:var(--ink);color:var(--txt);width:100%}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.b3{background:var(--lime);color:var(--ink);justify-self:start}
+.b3:hover{background:var(--lime2)}
+.b3:disabled{opacity:.7;cursor:default}
+.fnote{font-size:13px;line-height:1.5;color:var(--mut)}
+@media(max-width:880px){.cbox{grid-template-columns:minmax(0,1fr)}.cbox .deco{display:none}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid #161d2e;color:var(--mut);padding:30px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center}
+footer img{height:22px;display:block;margin-bottom:10px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="chev" viewBox="0 0 36 28"><polyline points="4,4 13,14 4,24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="18,4 27,14 18,24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
-<style>
-.top{background:var(--sea);color:#fff;padding-inline:max(5vw,16px)}
-.nav{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:18px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px "Libre Franklin",sans-serif;letter-spacing:-.01em}
-.mark svg{width:30px;height:30px}
-.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
-.links a{text-decoration:none;opacity:.88;padding-block:8px}
-.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--sea);color:#fff;padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(36px,5vw,64px)}
-.hero .wrap{display:grid;gap:28px}
-.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.lead h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
-.lead p{font-size:18px;color:#d3e6ec;max-width:56ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.b1{background:var(--buoy);color:#fff}
-.b1:hover{background:#d9531c}
-.b2{border-color:#8fb7c4;color:#fff;background:transparent}
-.b2:hover{border-color:#fff}
-.chart{position:relative;height:clamp(300px,38vw,440px);border-radius:4px;background:var(--paper);box-shadow:0 0 0 1px #6f95a2}
-.chart>svg{position:absolute;inset:0;width:100%;height:100%}
-.chart svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
-.cap{font-size:14px;color:#a9c8d2;margin-top:10px}
-@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr)}}
-</style>
 <header class="top">
   <nav class="nav" aria-label="Main">
-    <a class="mark" href="#top" aria-label="Antevia home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 4 L20 16 L16 28 L12 16 Z" fill="#fff"/><path d="M16 4 L20 16 L12 16 Z" fill="#f2662b"/></svg>
-      Antevia
-    </a>
+    <a class="logo" href="#top"><img src="logo.svg" alt="Antevia" width="150" height="30"></a>
     <div class="links">
       <a href="#outcomes">What changes</a>
       <a href="#services">Services</a>
       <a href="#ai">AI governance</a>
-      <a href="#how">How we deliver</a>
-      <a href="#contact">Contact</a>
+      <a href="#approach">Approach</a>
+      <a href="#who">Who we are</a>
+      <a class="btn b1" href="#contact">Contact us</a>
     </div>
   </nav>
 </header>
+
+<main>
 <section class="hero" id="top">
-  <div class="wrap">
+    <div class="wrap">
     <div class="lead">
-      <h1>Faster ServiceNow delivery. AI you can explain to your regulator.</h1>
       <div>
-        <p>Antevia is a senior-led ServiceNow and AI governance consultancy for Australian organisations, led by a ServiceNow Certified Master Architect. We help technology leaders get more from the platform at a lower cost to run, and give risk leaders and boards a clear account of what their AI does.</p>
+        <span class="eyebrow">Australian ServiceNow and AI governance consulting</span>
+        <h1>Faster ServiceNow delivery. <em>AI you can explain to your regulator.</em></h1>
+        <p class="sub">Antevia is a senior-led consultancy, led by a ServiceNow Certified Master Architect. We help technology leaders get more from the platform at a lower cost to run, and give risk leaders and boards a clear account of what their AI does.</p>
         <div class="ctas">
           <a class="btn b1" href="#contact">Book a conversation</a>
           <a class="btn b2" href="#outcomes">What changes for you</a>
         </div>
       </div>
+      <div class="path" aria-label="Our services">
+        <span class="eyebrow">Wherever you are on the platform</span>
+        <a href="#services"><svg class="chev" style="color:var(--lime)" aria-hidden="true"><use href="#chev"/></svg><span><b>Assess</b><small>Independent platform review</small></span><code>BEARING</code></a>
+        <a href="#services"><svg class="chev" style="color:var(--lime)" aria-hidden="true"><use href="#chev"/></svg><span><b>Build</b><small>Faster delivery</small></span><code>LAUNCH</code></a>
+        <a href="#services"><svg class="chev" style="color:var(--lime)" aria-hidden="true"><use href="#chev"/></svg><span><b>Govern</b><small>Design authority</small></span><code>COMPASS</code></a>
+        <a href="#services"><svg class="chev" style="color:var(--lime)" aria-hidden="true"><use href="#chev"/></svg><span><b>Run</b><small>Lower-cost support</small></span><code>KEEL</code></a>
+      </div>
     </div>
-    <div>
-      <div class="chart" role="img" aria-label="A navigation chart plotting a course through four waypoints, Review, Design, Deliver and Run, past three hazards: rising run costs, unreviewed AI builds and automated-decision disclosure."><svg id="sea"></svg></div>
-      <p class="cap">Every engagement follows one course: an independent review, clear design authority, fast delivery, then a steady, lower-cost run.</p>
-    </div>
+    <div class="chart" role="img" aria-label="A navigation chart plotting a course through four waypoints, Assess, Build, Govern and Run, past three hazards: unreviewed AI builds, rising run costs and automated-decision disclosure."><svg id="sea"></svg></div>
+    <p class="cap">Pick up wherever you are on the course: assess, build, govern, then a steady, lower-cost run.</p>
   </div>
 </section>
 
-<style>
-.why{background:var(--panel)}
-.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px}
-.why h2{max-width:14ch}
-.shifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.shifts div{border-top:3px solid var(--sea);padding-top:14px}
-:root[data-theme=dark] .shifts div{border-top-color:#5fa3b8}
-.shifts h3{margin-bottom:8px}
-.shifts p{color:var(--muted)}
-@media(max-width:900px){.why .wrap{grid-template-columns:minmax(0,1fr)}.why h2{max-width:none}}
-@media(max-width:700px){.shifts{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band why" aria-labelledby="why-h">
+<section class="strip" aria-label="At a glance">
+  <div class="wrap stats">
+    <div><b>12+ years</b><span>on ServiceNow, across enterprise and government</span></div>
+    <div><b>CMA-led</b><span>a ServiceNow Certified Master Architect on every engagement</span></div>
+    <div><b>2 weeks</b><span>to a working prototype or a sized, prioritised plan</span></div>
+    <div><b>Fixed price</b><span>on every engagement, agreed before we start</span></div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="pain-h">
   <div class="wrap">
-    <h2 id="why-h">AI is changing what ServiceNow costs and what it risks.</h2>
-    <div class="shifts">
-      <div><h3>AI is changing who builds</h3><p>Platform teams, citizen developers and AI agents now make changes that integrators once made. Without design authority, speed turns into technical debt and a rising cost to run.</p></div>
-      <div><h3>AI value depends on trusted data</h3><p>Every AI investment on ServiceNow relies on accurate service and configuration data. Most organisations aren't there yet, so the business case slips.</p></div>
-      <div><h3>Australian AI rules now apply</h3><p>From 10 December 2026, the Privacy Act requires organisations to disclose substantially automated decisions. Boards and regulators will expect you to show what your AI does and why.</p></div>
+    <span class="eyebrow">Sound familiar?</span>
+    <h2 id="pain-h">You've invested in ServiceNow. It should be paying you back by now.</h2>
+    <div class="pains">
+      <div><h3>A backlog that keeps growing</h3><p>A platform owner and a few admins are left with every enhancement, upgrade and health finding.</p></div>
+      <div><h3>Support priced by the head</h3><p>The usual answer is a multi-year managed service, billed on people rather than results.</p></div>
+      <div><h3>Licences not fully used</h3><p>Features you already pay for, including ServiceNow's built-in AI, are switched on but barely used.</p></div>
+      <div><h3>AI you can't yet explain</h3><p>From 10 December 2026, the Privacy Act requires you to disclose substantially automated decisions. Most organisations can't yet show where AI makes them.</p></div>
     </div>
   </div>
 </section>
 
-<style>
-.out-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
-.out-head p{color:var(--muted);max-width:50ch}
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.role{padding:26px 24px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);border-top:6px solid var(--sea)}
-:root[data-theme=dark] .role{border-top-color:#5fa3b8}
-.role .who{display:block;font-weight:600;color:var(--buoy);margin-bottom:8px}
-.role h3{font-size:24px;margin-bottom:10px}
-.role p{color:var(--muted)}
-@media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="outcomes" aria-labelledby="out-h">
   <div class="wrap">
-    <div class="out-head">
-      <h2 id="out-h">What changes for you</h2>
-      <p>One senior team, three outcomes. Each leader gets the part that matters to them.</p>
+    <div class="head2">
+      <div><span class="eyebrow">What changes for you</span><h2 id="out-h">One senior team. Three outcomes.</h2></div>
+      <p>Each leader gets the part that matters to them.</p>
     </div>
     <div class="roles">
-      <article class="role"><span class="who">For the CIO</span><h3>Deliver more, spend less to run it</h3><p>New capability starts from a working prototype in two weeks, not a requirements document. AI-assisted build and support means smaller teams and a lower cost to run than traditional integrator delivery.</p></article>
-      <article class="role"><span class="who">For risk and compliance</span><h3>AI you can account for</h3><p>Australian obligations mapped to controls, risks and indicators inside ServiceNow, so you can show the board and the regulator where AI is used, what applies and who checked.</p></article>
-      <article class="role"><span class="who">For the platform owner</span><h3>A platform that stays healthy</h3><p>Standards, design authority and automated checks on every change, including those made by AI build agents, so in-house teams move fast without adding technical debt.</p></article>
+      <article class="card role"><span class="who">For the CIO</span><h3>Deliver more, spend less to run it</h3><p>New capability starts from a working prototype in two weeks, not a requirements document. AI-assisted build and support means smaller teams and a lower cost to run than traditional integrator delivery.</p></article>
+      <article class="card role"><span class="who">For risk and compliance</span><h3>AI you can account for</h3><p>Australian obligations mapped to controls, risks and indicators inside ServiceNow, so you can show the board and the regulator where AI is used, what applies and who checked.</p></article>
+      <article class="card role"><span class="who">For the platform owner</span><h3>A platform that stays healthy</h3><p>Standards, design authority and automated checks on every change, including those made by AI build agents, so your team moves fast without adding technical debt.</p></article>
     </div>
   </div>
 </section>
 
-<style>
-.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
-.svc-head p{color:var(--muted);max-width:52ch}
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:24px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
-.card svg{grid-row:span 3;width:64px;height:64px}
-.card h3{font-size:24px}
-.card .kind{font-weight:600;color:var(--buoy)}
-.card p.d{color:var(--muted);margin-top:6px}
-.card ul{grid-column:2;margin:12px 0 0;padding-left:18px}
-.card li{margin-top:4px}
-.card .term{grid-column:2;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-weight:600;font-size:15px}
-@media(max-width:820px){.svc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){.card{grid-template-columns:minmax(0,1fr)}.card svg{grid-row:auto;width:48px;height:48px}.card ul,.card .term{grid-column:1}}
-</style>
-<section class="band" id="services" aria-labelledby="svc-h">
+<section class="band" id="services" aria-labelledby="svc-h" style="padding-top:0">
   <div class="wrap">
-    <div class="svc-head">
-      <h2 id="svc-h">Four ways to work with us</h2>
+    <div class="head2">
+      <div><span class="eyebrow">Services</span><h2 id="svc-h">Assess, build, govern, run. Pick up wherever you are.</h2></div>
       <p>Most clients start with an independent review: a fixed-fee, executive-ready view of where the platform stands and what to fix first, whoever delivers it.</p>
     </div>
-    <div class="svc" id="cards"></div>
-  </div>
-</section>
-
-<style>
-.how{background:var(--sea);color:#fff}
-.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px;align-items:start}
-.how .intro p{color:#cfe3ea;margin-top:16px;max-width:46ch}
-.how .intro p strong{color:#fff}
-.route{list-style:none;margin:0;padding:0;position:relative}
-.route::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;border-left:2px dashed #79a9b8}
-.route li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;padding-block:12px}
-.dot{width:32px;height:32px;border-radius:50%;background:var(--sea);border:2px solid #fff;display:grid;place-items:center;z-index:1}
-.dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--buoy)}
-.route h3{font-size:19px}
-.route p{color:#c4dbe3;margin-top:4px}
-@media(max-width:860px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band how" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="intro">
-      <h2 id="how-h">Faster delivery and a lower cost to run, without cutting corners.</h2>
-      <p>Traditional delivery spends weeks on requirements before anyone sees a screen, then hands over to a large support team. We start from a working prototype and use AI to draft, build and test. <strong>A ServiceNow Certified Master Architect reviews every design and every change.</strong></p>
+    <div class="svcs">
+      <article class="card svc">
+        <span class="num">01 · Assess</span><h3>Independent platform review</h3><code>BEARING</code>
+        <p>An independent view of the value, risk and cost of your ServiceNow platform, turned into a prioritised, sized roadmap your executive team can act on.</p>
+        <ul><li>Value delivered against licence spend</li><li>Technical debt, upgrade readiness and cost to run</li><li>Governance, data quality and release practice</li><li>AI readiness: data, licences and use cases</li></ul>
+        <p class="term">2 weeks · Fixed fee · Ends with an executive readout</p>
+        <svg class="deco" viewBox="0 0 36 28" aria-hidden="true" style="color:var(--lime)"><use href="#chev"/></svg>
+      </article>
+      <article class="card svc">
+        <span class="num">02 · Build</span><h3>Faster delivery</h3><code>LAUNCH</code>
+        <p>A new platform, module or transformation, starting from a working prototype in two weeks, then built with AI inside your platform guardrails and delivered in phases, each one live, tested and handed over before the next.</p>
+        <ul><li>Fixed-fee, two-week prototype sprint to prove value early</li><li>Decisions made on a working solution, not a document</li><li>Designed close to out-of-the-box, with automated tests</li><li>Clean handover to your team or to our support service</li></ul>
+        <p class="term">Prototype sprint, then fixed price per phase</p>
+        <svg class="deco" viewBox="0 0 36 28" aria-hidden="true" style="color:var(--lime)"><use href="#chev"/></svg>
+      </article>
+      <article class="card svc">
+        <span class="num">03 · Govern</span><h3>Design authority</h3><code>COMPASS</code>
+        <p>Senior architecture leadership alongside your team and delivery partners, so investment goes where it pays back and the platform stays upgradeable.</p>
+        <ul><li>Roadmap and licence advice for technology leaders</li><li>Design sign-off for every significant change</li><li>Independent review of partner proposals and estimates</li><li>Standards and guardrails for AI build agents</li></ul>
+        <p class="term">Ongoing · Monthly retainer, scaled to your change volume</p>
+        <svg class="deco" viewBox="0 0 36 28" aria-hidden="true" style="color:var(--lime)"><use href="#chev"/></svg>
+      </article>
+      <article class="card svc">
+        <span class="num">04 · Run</span><h3>Lower-cost support</h3><code>KEEL</code>
+        <p>AI-assisted capacity for fixes and enhancements, with a smaller team than traditional managed services and time set aside to coach your people, so you rely on us less over time.</p>
+        <ul><li>Fixes and enhancements when your team lacks the time or skills</li><li>Upgrade planning and regression testing</li><li>Data quality upkeep</li><li>Monthly health reporting for platform and executive owners</li></ul>
+        <p class="term">Fixed monthly fee, or fixed price for a one-off fix</p>
+        <svg class="deco" viewBox="0 0 36 28" aria-hidden="true" style="color:var(--lime)"><use href="#chev"/></svg>
+      </article>
     </div>
-    <ol class="route">
-      <li><span class="dot" aria-hidden="true"></span><div><h3>Decide on something real</h3><p>We prototype the solution live with your people in the first workshop. The backlog comes straight from what was agreed on screen.</p></div></li>
-      <li><span class="dot" aria-hidden="true"></span><div><h3>Build with AI, inside guardrails</h3><p>AI drafts the design and does the repetitive build work under rules and checks. An architect signs off before anything moves.</p></div></li>
-      <li><span class="dot" aria-hidden="true"></span><div><h3>Test and release with confidence</h3><p>Automated tests ship with every change, so upgrades stay safe and the support team stays small.</p></div></li>
-    </ol>
+    <p class="small"><b>Not ready for a review?</b> Start small with a fixed-price fix or enhancement, and see how we work.</p>
   </div>
 </section>
 
-<style>
-.ai .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
-.ai .intro p{color:var(--muted);margin-top:16px;max-width:54ch}
-.layers{display:grid;gap:12px}
-.layer{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border-radius:6px;background:var(--panel);border-left:6px solid var(--sea)}
-:root[data-theme=dark] .layer{border-left-color:#5fa3b8}
-.layer b{font:800 26px "Libre Franklin",sans-serif;color:var(--buoy);line-height:1}
-.layer h3{font-size:18px}
-.layer p{color:var(--muted);margin-top:4px;font-size:16px}
-.refs{margin-top:22px;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
-.refs li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--buoy);margin-right:10px;vertical-align:middle}
-@media(max-width:860px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band ai" id="ai" aria-labelledby="ai-h">
+<section class="band paper ai" id="ai" aria-labelledby="ai-h">
   <div class="wrap">
     <div class="intro">
-      <h2 id="ai-h">AI your board and regulator can trust</h2>
+      <span class="eyebrow">AI governance for Australia</span>
+      <h2 id="ai-h">AI your board and regulator can trust.</h2>
       <p>From 10 December 2026, Australian organisations must disclose substantially automated decisions under the Privacy Act. ServiceNow's AI Control Tower ships with content for the EU AI Act and US frameworks, but nothing Australian.</p>
       <p>We close that gap with an accelerator that maps Australian obligations to controls, risks and indicators in AI Control Tower and Integrated Risk Management, then help you decide which of your decisions need disclosing. No AI Control Tower licence yet? We start with a readiness review instead.</p>
       <ul class="refs">
@@ -218,7 +313,7 @@ a{color:inherit}
         <li>OAIC guidance on commercial and generative AI</li>
         <li>National AI Centre, Guidance for AI Adoption</li>
       </ul>
-      <p class="note" style="margin-top:14px;font-size:14px">This is implementation advice, not legal advice. We work alongside your legal and privacy teams.</p>
+      <p class="note">This is implementation advice, not legal advice. We work alongside your legal and privacy teams.</p>
     </div>
     <div class="layers">
       <div class="layer"><b>1</b><div><h3>Control how AI changes your platform</h3><p>Rules and automated checks for anyone building on your instance, including AI build agents, so every change meets your standards.</p></div></div>
@@ -228,136 +323,138 @@ a{color:inherit}
   </div>
 </section>
 
-<style>
-.who{background:var(--panel)}
-.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 64px;align-items:start}
-.who p.t{color:var(--muted);margin-top:14px}
-.sectors{display:flex;flex-wrap:wrap;gap:10px}
-.sectors span{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--rule);font-weight:600}
-@media(max-width:860px){.who .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band who" aria-labelledby="who-h">
+<section class="band" id="approach" aria-labelledby="ap-h">
   <div class="wrap">
-    <div>
-      <h2 id="who-h">Senior people, regulated industries</h2>
-      <p class="t">We work with mid-sized organisations and government agencies that want senior ServiceNow and AI advice without the overhead of a global integrator. You deal with senior architects from the first meeting to the last change, led by one of a small number of ServiceNow Certified Master Architects worldwide.</p>
+    <div class="head2">
+      <div>
+        <span class="eyebrow">Approach</span>
+        <h2 id="ap-h">Senior people throughout. Nothing handed over untested.</h2>
+        <p class="approach-sub">Traditional delivery spends weeks on requirements before anyone sees a screen, then hands over to a large support team. We start from a working prototype and use AI to draft, build and test. <strong>A ServiceNow Certified Master Architect reviews every design and every change.</strong></p>
+      </div>
     </div>
-    <div class="sectors" aria-label="Industries our team has worked in">
-      <span>Financial services</span><span>Government</span><span>Education</span><span>Energy and utilities</span><span>Aviation</span><span>Mining and resources</span><span>Local councils</span>
+    <div class="steps">
+      <div class="card step"><b>01</b><h3>Show, don't describe</h3><p>We prototype live in the workshop, so you react to something real.</p></div>
+      <div class="card step"><b>02</b><h3>Agree it in writing</h3><p>What you saw becomes stories with clear acceptance criteria.</p></div>
+      <div class="card step"><b>03</b><h3>Build fast, review carefully</h3><p>AI does the repetitive build work inside guardrails; an architect signs off every design.</p></div>
+      <div class="card step"><b>04</b><h3>Test as we go</h3><p>Automated tests run on each change, not only at the end.</p></div>
+      <div class="card step wide"><b>05</b><h3>Leave it documented</h3><p>Clean, controlled releases, and every decision written down for your team.</p></div>
     </div>
   </div>
 </section>
 
-<style>
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
-.contact .intro p{color:var(--muted);margin-top:14px;max-width:46ch}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font:700 20px "Libre Franklin",sans-serif}
-.mail a{color:var(--ink);text-underline-offset:5px}
-.copy{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
-form{display:grid;gap:14px;padding:24px;border-radius:6px;background:var(--panel)}
-label{font-weight:600;font-size:15px;display:grid;gap:6px}
-input,textarea,select{font:16px "Source Sans 3",sans-serif;padding:12px;border-radius:6px;border:1px solid light-dark(#9fb3bc,#3b6575);background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:120px;resize:vertical}
-.note{font-size:14px;color:var(--muted)}
-@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band contact" id="contact" aria-labelledby="c-h">
+<section class="band paper who" id="who" aria-labelledby="who-h">
   <div class="wrap">
-    <div class="intro">
-      <h2 id="c-h">Start with a conversation</h2>
-      <p>Tell us what you're trying to achieve, whether that's faster delivery, a lower cost to run or AI you can account for. We'll reply within one business day, and the first conversation is free.</p>
-      <div class="mail"><a href="mailto:admin@antevia.com.au">admin@antevia.com.au</a><button class="copy" type="button" id="cp">Copy address</button></div>
-      <p class="note" style="margin-top:10px">Adelaide, South Australia. Working with clients across Australia.</p>
+    <div class="top2">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2 id="who-h">Senior people. Based in Adelaide. On your side.</h2>
+        <p class="t">Antevia is a small, senior consultancy, Australian-owned and based in Adelaide, led by one of a small number of ServiceNow Certified Master Architects worldwide. We don't resell software and we aren't a global integrator, so our advice is about what's right for your organisation, not what's easiest to sell.</p>
+        <p class="t">We would rather earn a long relationship than win a single project. That means plain answers: what we'd do, what we wouldn't, and when you don't need us at all.</p>
+      </div>
+      <ul class="values">
+        <li><b>Senior from start to finish</b><span>The people you meet are the people who do the work.</span></li>
+        <li><b>Independent advice</b><span>No software to sell, no lock-in, no hidden agenda.</span></li>
+        <li><b>Practical, not theoretical</b><span>We show you working solutions, not slide decks.</span></li>
+        <li><b>Here for the long term</b><span>We measure success by whether you call us again.</span></li>
+      </ul>
     </div>
-    <form id="f" novalidate>
-      <label for="nm">Your name<input id="nm" name="nm" autocomplete="name" required></label>
-      <label for="em">Work email<input id="em" name="em" type="email" autocomplete="email" required></label>
-      <label for="org">Organisation<input id="org" name="org" autocomplete="organization"></label>
-      <label for="int">Interested in<select id="int" name="int"><option>Independent platform review</option><option>Design authority</option><option>Faster delivery: prototype sprint</option><option>Lower-cost support</option><option>AI governance</option><option>Something else</option></select></label>
-      <label for="msg">What are you trying to achieve?<textarea id="msg" name="msg"></textarea></label>
-      <input type="checkbox" name="botcheck" id="bc" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <button class="btn b1" type="submit" id="sb">Send message</button>
-      <p class="note" id="fs" role="status">Your message goes to admin@antevia.com.au through our form provider, Web3Forms. We only use your details to reply.</p>
-    </form>
+    <div class="where">
+      <h3>Where the platform has to be right.</h3>
+      <ul class="sectors" aria-label="Industries our team has worked in">
+        <li><svg aria-hidden="true" style="color:#5b6b12"><use href="#chev"/></svg>Regulators, ombudsman schemes and dispute bodies</li>
+        <li><svg aria-hidden="true" style="color:#5b6b12"><use href="#chev"/></svg>State and federal government, including education</li>
+        <li><svg aria-hidden="true" style="color:#5b6b12"><use href="#chev"/></svg>Energy, utilities and resources</li>
+        <li><svg aria-hidden="true" style="color:#5b6b12"><use href="#chev"/></svg>Financial services and insurance</li>
+        <li><svg aria-hidden="true" style="color:#5b6b12"><use href="#chev"/></svg>Aviation</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<style>
-footer{background:var(--sea2);color:#bcd3db;padding:28px max(5vw,16px);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
-footer b{color:#fff;font-family:"Libre Franklin",sans-serif}
-</style>
+<section class="band" id="contact" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="cbox">
+      <svg class="deco" viewBox="0 0 36 28" aria-hidden="true" style="color:var(--ink)"><use href="#chev"/></svg>
+      <div class="intro">
+        <h2 id="c-h">Start with a conversation.</h2>
+        <p>Tell us what you're trying to achieve, whether that's faster delivery, a lower cost to run, AI you can account for or just a fix your team hasn't had time for. A senior architect will reply within one business day. No sales pitch, and the first conversation is free.</p>
+        <div class="mail"><a href="mailto:info@antevia.com.au">info@antevia.com.au</a><button class="copy" type="button" id="cp">Copy</button></div>
+        <p class="loc">Adelaide, South Australia. Working with clients across Australia.</p>
+      </div>
+      <form id="f" novalidate>
+        <div class="two">
+          <label for="nm">Name<input id="nm" name="nm" autocomplete="name" required></label>
+          <label for="em">Work email<input id="em" name="em" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label for="org">Organisation<input id="org" name="org" autocomplete="organization"></label>
+          <label for="ph">Phone (optional)<input id="ph" name="ph" type="tel" autocomplete="tel"></label>
+        </div>
+        <label for="int">Interested in<select id="int" name="int"><option>Independent platform review</option><option>Faster delivery: prototype sprint</option><option>Design authority</option><option>Lower-cost support</option><option>A one-off fix or enhancement</option><option>AI governance</option><option>Something else</option></select></label>
+        <label for="msg">What are you trying to achieve?<textarea id="msg" name="msg"></textarea></label>
+        <input type="checkbox" name="botcheck" id="bc" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <button class="btn b3" type="submit" id="sb">Send enquiry</button>
+        <p class="fnote" id="fs" role="status">Your message goes to our inbox through our form provider, Web3Forms. We only use your details to reply.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
-    <p><b>Antevia</b> is a business name of Intech Enterprises Pty Ltd, ABN 16 667 158 438.</p>
-    <p>© <span id="yr">2026</span> Intech Enterprises Pty Ltd. ServiceNow is a trademark of ServiceNow, Inc.</p>
+    <div><img src="logo.svg" alt="Antevia" width="110" height="22"><p>Antevia is a business name of Intech Enterprises Pty Ltd, ABN 16 667 158 438. Australian-owned · Adelaide, South Australia.</p></div>
+    <p>© <span id="yr">2026</span> Intech Enterprises Pty Ltd. ServiceNow is a trademark of ServiceNow, Inc. Antevia is an independent firm.</p>
   </div>
 </footer>
 
 <script>
 {
-const offers=[
- {n:"Independent platform review",k:"Bearing",d:"An independent view of the value, risk and cost of your ServiceNow platform, with a prioritised roadmap your executive team can act on.",l:["Value delivered against licence spend","Technical debt, upgrade readiness and cost to run","Governance, data quality and release practice","AI readiness: data, licences and use cases"],t:"Fixed fee. Ends with an executive readout and roadmap.",i:"bearing"},
- {n:"Design authority",k:"Compass",d:"Senior architecture leadership that keeps in-house teams, partners and AI builders on one plan, so investment goes where it pays back.",l:["Roadmap and licence advice for technology leaders","Design sign-off for every significant change","Independent review of partner proposals and estimates","Standards and guardrails for AI build agents"],t:"Monthly retainer, scaled to your change volume.",i:"compass"},
- {n:"Faster delivery",k:"Launch",d:"New capability and transformation delivered from a working prototype in two weeks, then built with AI inside your platform guardrails.",l:["Fixed-fee, two-week prototype sprint to prove value early","Decisions made on a working solution, not a document","AI-assisted build with automated tests","Clean handover to your team or to our support service"],t:"Fixed-fee prototype sprint, then a fixed-scope build.",i:"launch"},
- {n:"Lower-cost support",k:"Keel",d:"AI-assisted support that keeps the platform healthy after go-live, with a smaller team than traditional managed services.",l:["Enhancements and fixes under one agreed process","Upgrade planning and regression testing","Data quality upkeep","Monthly health reporting for platform and executive owners"],t:"Fixed monthly fee.",i:"keel"}
-];
-const icons={
- bearing:'<circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 9v8M32 47v8M9 32h8M47 32h8" stroke="currentColor" stroke-width="3"/><path d="M32 32 L46 18" stroke="#f2662b" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="currentColor"/>',
- compass:'<circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 8 L38 32 L32 56 L26 32 Z" fill="currentColor"/><path d="M32 8 L38 32 L26 32 Z" fill="#f2662b"/><path d="M8 32 L32 27 L56 32 L32 37 Z" fill="currentColor" opacity=".35"/>',
- launch:'<path d="M10 44 Q32 54 54 44 L49 36 H15 Z" fill="currentColor"/><path d="M31 10 V34 H15 Z" fill="currentColor" opacity=".45"/><path d="M33 12 V34 H47 Z" fill="#f2662b"/><path d="M6 52 q6-4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="currentColor" stroke-width="3"/>',
- keel:'<path d="M8 22 H56 Q52 36 32 38 Q12 36 8 22 Z" fill="currentColor"/><path d="M28 38 H36 L34 56 H30 Z" fill="#f2662b"/><path d="M4 22 q7-5 14 0 t14 0 t14 0 t14 0" fill="none" stroke="currentColor" stroke-width="3"/>'
-};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('cards').innerHTML=offers.map(o=>`<article class="card"><svg viewBox="0 0 64 64" aria-hidden="true" style="color:var(--ink)">${icons[o.i]}</svg><h3>${esc(o.n)}</h3><span class="kind">${esc(o.k)}</span><p class="d">${esc(o.d)}</p><ul>${o.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="term">${esc(o.t)}</p></article>`).join('');
-
 const s=document.getElementById('sea');
-const cs=getComputedStyle(document.documentElement);
+const LIME='#C6F432',SEA='#0F1526',INK='#E9EDF4';
 const draw=()=>{
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const sm=W<560,m=sm?14:22,iw=W-2*m,ih=H-2*m;
  const X=f=>m+f*iw,Y=f=>m+f*ih;
  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
- let g='<defs><clipPath id="cl"><rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
- g+='<g clip-path="url(#cl)">';
- g+='<rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'" fill="var(--shoal2)"/>';
+ let g='<defs><clipPath id="cl"><rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs><g clip-path="url(#cl)">';
+ g+='<rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'" fill="#111830"/>';
  for(let k=4;k>=0;k--){
   let d='M'+X(0)+' '+Y(0)+' ';
   for(let i=0;i<=24;i++){const fx=i/24;const fy=.12+k*.13+Math.sin(fx*Math.PI*1.6+k*.9)*.06-fx*.1;d+='L'+X(fx).toFixed(1)+' '+Y(fy).toFixed(1)+' '}
   d+='L'+X(1)+' '+Y(0)+'Z';
-  g+='<path d="'+d+'" fill="'+(k%2?'var(--shoal)':'var(--shoal2)')+'" stroke="#6fa5b8" stroke-width="1" stroke-dasharray="'+(k%2?'':'5 4')+'"/>';
+  g+='<path d="'+d+'" fill="'+(k%2?'#18223a':'#141c31')+'" stroke="#2b3756" stroke-width="1" stroke-dasharray="'+(k%2?'':'5 4')+'"/>';
  }
- g+='<path d="M'+X(0)+' '+Y(0)+' L'+X(.42)+' '+Y(0)+' C'+X(.36)+' '+Y(.08)+' '+X(.22)+' '+Y(.06)+' '+X(.16)+' '+Y(.14)+' C'+X(.1)+' '+Y(.2)+' '+X(.04)+' '+Y(.18)+' '+X(0)+' '+Y(.26)+'Z" fill="var(--land)" stroke="#9a8a5a" stroke-width="1.5"/>';
- if(!sm){let t='';for(let i=0;i<34;i++){const fx=.08+rnd()*.88,fy=.3+rnd()*.66;t+='<text x="'+X(fx).toFixed(0)+'" y="'+Y(fy).toFixed(0)+'" font-size="12" font-style="italic" fill="#5b8696" style="stroke-width:0">'+(8+Math.floor(rnd()*60))+'</text>'}g+=t}
+ g+='<path d="M'+X(0)+' '+Y(0)+' L'+X(.42)+' '+Y(0)+' C'+X(.36)+' '+Y(.08)+' '+X(.22)+' '+Y(.06)+' '+X(.16)+' '+Y(.14)+' C'+X(.1)+' '+Y(.2)+' '+X(.04)+' '+Y(.18)+' '+X(0)+' '+Y(.26)+'Z" fill="#1f2a1a" stroke="#4d6420" stroke-width="1.5"/>';
+ if(!sm){let t='';for(let i=0;i<34;i++){const fx=.08+rnd()*.88,fy=.3+rnd()*.66;t+='<text x="'+X(fx).toFixed(0)+'" y="'+Y(fy).toFixed(0)+'" font-size="12" font-style="italic" fill="#46526f" style="stroke-width:0">'+(8+Math.floor(rnd()*60))+'</text>'}g+=t}
  g+='</g>';
- g+='<rect x="'+(m-8)+'" y="'+(m-8)+'" width="'+(iw+16)+'" height="'+(ih+16)+'" fill="none" stroke="var(--ink)" stroke-width="1"/>';
- g+='<rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
+ g+='<rect x="'+(m-8)+'" y="'+(m-8)+'" width="'+(iw+16)+'" height="'+(ih+16)+'" fill="none" stroke="#3a4560" stroke-width="1"/>';
+ g+='<rect x="'+m+'" y="'+m+'" width="'+iw+'" height="'+ih+'" fill="none" stroke="#3a4560" stroke-width="1.5"/>';
  const seg=sm?30:40;
- for(let x=m,i=0;x<m+iw;x+=seg,i++){if(i%2){g+='<rect x="'+x+'" y="'+(m-8)+'" width="'+Math.min(seg,m+iw-x)+'" height="8" fill="var(--ink)"/><rect x="'+x+'" y="'+(m+ih)+'" width="'+Math.min(seg,m+iw-x)+'" height="8" fill="var(--ink)"/>'}}
- for(let y=m,i=0;y<m+ih;y+=seg,i++){if(i%2){g+='<rect x="'+(m-8)+'" y="'+y+'" width="8" height="'+Math.min(seg,m+ih-y)+'" fill="var(--ink)"/><rect x="'+(m+iw)+'" y="'+y+'" width="8" height="'+Math.min(seg,m+ih-y)+'" fill="var(--ink)"/>'}}
+ for(let x=m,i=0;x<m+iw;x+=seg,i++){if(i%2){g+='<rect x="'+x+'" y="'+(m-8)+'" width="'+Math.min(seg,m+iw-x)+'" height="8" fill="#3a4560"/><rect x="'+x+'" y="'+(m+ih)+'" width="'+Math.min(seg,m+iw-x)+'" height="8" fill="#3a4560"/>'}}
+ for(let y=m,i=0;y<m+ih;y+=seg,i++){if(i%2){g+='<rect x="'+(m-8)+'" y="'+y+'" width="8" height="'+Math.min(seg,m+ih-y)+'" fill="#3a4560"/><rect x="'+(m+iw)+'" y="'+y+'" width="8" height="'+Math.min(seg,m+ih-y)+'" fill="#3a4560"/>'}}
  const r=Math.min(iw,ih)*(sm?.14:.17),cx=X(sm?.84:.86),cy=Y(sm?.8:.76);
- let rose='<g transform="translate('+cx+' '+cy+')" opacity=".9"><circle r="'+r+'" fill="none" stroke="var(--ink)" stroke-width="1"/><circle r="'+(r*.82)+'" fill="none" stroke="var(--ink)" stroke-width=".7"/>';
- for(let a=0;a<360;a+=10){const q=a*Math.PI/180,l=a%90?r*.92:r*.8;rose+='<line x1="'+(Math.sin(q)*l).toFixed(1)+'" y1="'+(-Math.cos(q)*l).toFixed(1)+'" x2="'+(Math.sin(q)*r*.82).toFixed(1)+'" y2="'+(-Math.cos(q)*r*.82).toFixed(1)+'" stroke="var(--ink)" stroke-width=".7"/>'}
+ let rose='<g transform="translate('+cx+' '+cy+')" opacity=".9"><circle r="'+r+'" fill="none" stroke="#6b7794" stroke-width="1"/><circle r="'+(r*.82)+'" fill="none" stroke="#6b7794" stroke-width=".7"/>';
+ for(let a=0;a<360;a+=10){const q=a*Math.PI/180,l=a%90?r*.92:r*.8;rose+='<line x1="'+(Math.sin(q)*l).toFixed(1)+'" y1="'+(-Math.cos(q)*l).toFixed(1)+'" x2="'+(Math.sin(q)*r*.82).toFixed(1)+'" y2="'+(-Math.cos(q)*r*.82).toFixed(1)+'" stroke="#6b7794" stroke-width=".7"/>'}
  const p=r*.72,w=r*.13;
- rose+='<path d="M0 '+(-p)+' L'+w+' 0 L0 '+p+' L'+(-w)+' 0Z" fill="var(--ink)"/><path d="M0 '+(-p)+' L'+w+' 0 L'+(-w)+' 0Z" fill="#f2662b"/><path d="M'+(-p)+' 0 L0 '+w+' L'+p+' 0 L0 '+(-w)+'Z" fill="var(--ink)" opacity=".4"/>';
- rose+='<text y="'+(-r-6)+'" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">N</text></g>';
+ rose+='<path d="M0 '+(-p)+' L'+w+' 0 L0 '+p+' L'+(-w)+' 0Z" fill="#c9d1e0"/><path d="M0 '+(-p)+' L'+w+' 0 L'+(-w)+' 0Z" fill="'+LIME+'"/><path d="M'+(-p)+' 0 L0 '+w+' L'+p+' 0 L0 '+(-w)+'Z" fill="#c9d1e0" opacity=".35"/>';
+ rose+='<text y="'+(-r-6)+'" text-anchor="middle" font-size="13" font-weight="700" fill="'+INK+'">N</text></g>';
  g+=rose;
- const wp=sm?[[.12,.82,'Review'],[.34,.5,'Design'],[.56,.68,'Deliver'],[.62,.24,'Run']]:[[.1,.84,'Review'],[.32,.5,'Design'],[.55,.66,'Deliver'],[.7,.26,'Run']];
+ const wp=sm?[[.12,.82,'Assess'],[.34,.5,'Build'],[.56,.68,'Govern'],[.62,.24,'Run']]:[[.1,.84,'Assess'],[.32,.5,'Build'],[.55,.66,'Govern'],[.7,.26,'Run']];
  let c='M'+X(wp[0][0])+' '+Y(wp[0][1]);
  for(let i=1;i<wp.length;i++){const a=wp[i-1],b=wp[i];c+=' Q'+X((a[0]+b[0])/2+.04)+' '+Y((a[1]+b[1])/2+.06)+' '+X(b[0])+' '+Y(b[1])}
- g+='<path d="'+c+'" fill="none" stroke="#f2662b" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="2.4s" repeatCount="indefinite"/></path>';
- const hz=sm?[[.2,.36,'AI builds'],[.42,.86,'Run costs'],[.82,.5,'APP 1.7']]:[[.2,.34,'Unreviewed AI builds'],[.4,.84,'Rising run costs'],[.82,.48,'Automated decisions, APP 1.7']];
- hz.forEach(h=>{const x=X(h[0]),y=Y(h[1]);g+='<g transform="translate('+x+' '+y+')"><circle r="11" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2"/><path d="M-5 0h10M0-5v10M-3.5-3.5l7 7M3.5-3.5l-7 7" stroke="var(--ink)" stroke-width="1.6"/></g><text x="'+(x+16)+'" y="'+(y+5)+'" font-size="'+(sm?12:14)+'" font-style="italic" fill="var(--ink)"'+(h[0]>.7?' text-anchor="end" dx="-32"':'')+'>'+h[2]+'</text>'});
- wp.forEach((w2,i)=>{const x=X(w2[0]),y=Y(w2[1]);g+='<g transform="translate('+x+' '+y+')"><circle r="9" fill="#f2662b" stroke="var(--paper)" stroke-width="3"/><circle r="3" fill="var(--paper)"/></g><text x="'+x+'" y="'+(y-16)+'" text-anchor="middle" font-size="'+(sm?14:16)+'" font-weight="700" font-family="Libre Franklin,sans-serif" fill="var(--ink)">'+w2[2]+'</text>'});
- if(!sm)g+='<text x="'+X(.03)+'" y="'+Y(.97)+'" font-size="13" font-style="italic" fill="#5b8696">Antevia · course plotted before the build</text>';
+ g+='<path d="'+c+'" fill="none" stroke="'+LIME+'" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="2.4s" repeatCount="indefinite"/></path>';
+ const hz=sm?[[.1,.28,'AI builds'],[.42,.86,'Run costs'],[.82,.5,'APP 1.7']]:[[.2,.34,'Unreviewed AI builds'],[.4,.84,'Rising run costs'],[.82,.48,'Automated decisions, APP 1.7']];
+ hz.forEach(h=>{const x=X(h[0]),y=Y(h[1]);g+='<g transform="translate('+x+' '+y+')"><circle r="11" fill="none" stroke="#c9d1e0" stroke-width="1" stroke-dasharray="2 2"/><path d="M-5 0h10M0-5v10M-3.5-3.5l7 7M3.5-3.5l-7 7" stroke="#c9d1e0" stroke-width="1.6"/></g><text x="'+(x+16)+'" y="'+(y+5)+'" font-size="'+(sm?12:14)+'" font-style="italic" fill="#c9d1e0"'+(h[0]>.7?' text-anchor="end" dx="-32"':'')+'>'+h[2]+'</text>'});
+ wp.forEach(w2=>{const x=X(w2[0]),y=Y(w2[1]);g+='<g transform="translate('+x+' '+y+')"><circle r="9" fill="'+LIME+'" stroke="'+SEA+'" stroke-width="3"/><circle r="3" fill="'+SEA+'"/></g><text x="'+x+'" y="'+(y-16)+'" text-anchor="middle" font-size="'+(sm?14:16)+'" font-weight="700" font-family="Space Grotesk,sans-serif" fill="#fff">'+w2[2]+'</text>'});
+ if(!sm)g+='<text x="'+X(.03)+'" y="'+Y(.97)+'" font-size="13" font-style="italic" fill="#5d6987">Antevia · course plotted before the build</text>';
  s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=g;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){const an=s.querySelector('animate');if(an)an.remove()}
 };
-const ro=new ResizeObserver(draw);ro.observe(s);
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(draw).observe(s);
 
 document.getElementById('yr').textContent=new Date().getFullYear();
-document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('admin@antevia.com.au');e.target.textContent='Copied'}catch(_){e.target.textContent='admin@antevia.com.au'}setTimeout(()=>{e.target.textContent='Copy address'},2200)});
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('info@antevia.com.au');e.target.textContent='Copied'}catch(_){e.target.textContent='info@antevia.com.au'}setTimeout(()=>{e.target.textContent='Copy'},2200)});
 document.getElementById('f').addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
@@ -371,16 +468,16 @@ document.getElementById('f').addEventListener('submit',async e=>{
    access_key:'5b4ff122-65bd-4064-8b5c-a9ea94c7ed46',
    subject:'Website enquiry: '+v('int')+(v('org')?' ('+v('org')+')':''),
    from_name:'Antevia website',
-   name:v('nm'),email:v('em'),replyto:v('em'),organisation:v('org'),interested_in:v('int'),message:v('msg')
+   name:v('nm'),email:v('em'),replyto:v('em'),phone:v('ph'),organisation:v('org'),interested_in:v('int'),message:v('msg')
   })});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw new Error(j.message||'failed');
   e.target.reset();
-  fs.textContent='Thanks, your message has been sent. We’ll reply within one business day.';
+  fs.textContent='Thanks, your message has been sent. A senior architect will reply within one business day.';
   sb.textContent='Sent';
  }catch(_){
-  fs.textContent='Sorry, that didn’t send. Please email admin@antevia.com.au and we’ll reply within one business day.';
-  sb.disabled=false;sb.textContent='Send message';
+  fs.textContent='Sorry, that didn’t send. Please email info@antevia.com.au and we’ll reply within one business day.';
+  sb.disabled=false;sb.textContent='Send enquiry';
  }
 });
 }
